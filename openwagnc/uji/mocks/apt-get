@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-echo "apt-get $*" >>"${MOCK_STATE:?}/calls"
-[[ "${MOCK_APT_FAIL:-0}" == 1 ]] && { echo "E: apt gagal (tiruan)" >&2; exit 100; }
-case " $* " in *" docker-ce "*) : >"${MOCK_STATE}/docker-installed" ;; esac
-exit 0

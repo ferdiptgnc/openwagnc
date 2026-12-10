@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# updateopenwa — pintasan untuk: openwa update
-exec "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/openwa" update "$@"
