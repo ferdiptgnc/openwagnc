@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Tiruan ss untuk uji: port 2785 "mendengar" hanya bila container tiruan berjalan.
+echo "ss $*" >>"${MOCK_STATE:?}/calls"
+[[ -e "$MOCK_STATE/running" ]] && echo "LISTEN 0 4096 0.0.0.0:2785 0.0.0.0:*"
+exit 0

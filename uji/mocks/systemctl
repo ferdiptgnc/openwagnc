@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "systemctl $*" >>"${MOCK_STATE:?}/calls"
+exit 0
