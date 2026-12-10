@@ -147,6 +147,33 @@ t_low_disk_fails() {
   assert_contains "$OUT" "disk" "pesan menyebut disk"
 }
 
+t_adopt_existing_needs_little_disk() {
+  # CT yang sudah menjalankan OpenWA (Docker aktif, image sudah dibangun) tidak butuh 8 GB lagi
+  _setup
+  make_installed_app v0.33.0 running
+  : >"$MOCK_STATE/calls"
+  OW_FREE_MB=7258 _inst
+  assert_rc 0 "$RC" "adopsi dengan disk 7258 MB harus lolos: ${OUT: -400}"
+  assert_not_contains "$OUT" "[GAGAL]" "tidak ada kegagalan"
+  assert_not_contains "$(cat "$MOCK_STATE/calls")" " build" "tidak ada build"
+}
+
+t_adopt_existing_still_needs_minimum_disk() {
+  _setup
+  make_installed_app v0.33.0 running
+  OW_FREE_MB=500 _inst
+  assert_rc_nonzero "$RC" "disk 500 MB tetap gagal walau adopsi"
+  assert_contains "$OUT" "disk" "pesan menyebut disk"
+  assert_contains "$OUT" "minimal 1000 MB" "batas adopsi disebut jelas"
+}
+
+t_fresh_install_reports_8000_minimum() {
+  _setup
+  OW_FREE_MB=7258 _inst
+  assert_rc_nonzero "$RC" "instalasi baru dengan 7258 MB gagal"
+  assert_contains "$OUT" "minimal 8000 MB" "batas instalasi baru disebut jelas"
+}
+
 t_unsupported_os_fails() {
   _setup
   printf 'ID=centos\nVERSION_ID="9"\n' >"$OW_OS_RELEASE"

@@ -199,14 +199,14 @@ t_updateopenwa_wrapper_equals_update() {
 
 t_self_update_reinstalls_files() {
   _up_setup
-  printf '1.0.1\n' >"$SB/src/VERSION"
+  printf '7.7.7\n' >"$SB/src/VERSION"
   make_repo_tarball "$SB/src"
   _openwa self-update
   assert_rc 0 "$RC" "self-update sukses: ${OUT: -400}"
   assert_contains "$OUT" "[3/3]" "tiga tahap tampil"
   _openwa version
-  assert_contains "$OUT" "1.0.1" "versi openwagnc baru"
-  assert_eq "$(tr -d '[:space:]' <"$OW_LIB/VERSION")" "1.0.1" "VERSION terpasang"
+  assert_contains "$OUT" "7.7.7" "versi openwagnc baru"
+  assert_eq "$(tr -d '[:space:]' <"$OW_LIB/VERSION")" "7.7.7" "VERSION terpasang"
 }
 
 t_self_update_failure_keeps_installed() {

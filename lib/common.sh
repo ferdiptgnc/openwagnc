@@ -10,7 +10,7 @@ if [[ -r "$_ow_self_dir/VERSION" ]]; then
 elif [[ -r "$_ow_self_dir/../VERSION" ]]; then
   OW_VERSION="$(tr -d '[:space:]' <"$_ow_self_dir/../VERSION")"
 else
-  OW_VERSION="1.0.0"
+  OW_VERSION="1.0.1"
 fi
 
 # ---- Default (semua bisa di-override lewat environment; uji memakainya) ----

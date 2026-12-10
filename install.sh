@@ -143,7 +143,11 @@ preflight() {
   mem="$(_mem_mb)"; mem="${mem:-0}"
   (( mem >= 1800 )) || _problem "RAM hanya ${mem} MB (minimal 2 GB; OpenWA menjalankan Chromium)"
   free="$(_free_mb)"; free="${free:-0}"
-  (( free >= 8000 )) || _problem "Ruang disk kosong hanya ${free} MB (minimal 8000 MB) di $(dirname "$OW_APP")"
+  # instalasi baru butuh ±8 GB (Docker + build image); CT yang sudah punya Docker aktif dan image
+  # OpenWA (adopsi) tidak membangun apa pun, jadi cukup ruang untuk berkas kecil dan backup
+  local need_disk=8000
+  if [[ -n "$(skip_docker)" && -n "$(skip_build)" ]]; then need_disk=1000; fi
+  (( free >= need_disk )) || _problem "Ruang disk kosong hanya ${free} MB (minimal ${need_disk} MB) di $(dirname "$OW_APP")"
   [[ -d "${OW_SYSTEMD_RUNDIR:-/run/systemd/system}" ]] || _problem "systemd tidak aktif (dibutuhkan untuk penjaga otomatis)"
   if [[ "${OW_SKIP_NET_CHECK:-0}" != 1 ]]; then
     getent hosts github.com >/dev/null 2>&1 || PROBLEMS+=("Tidak bisa menjangkau github.com (cek DNS/internet)")

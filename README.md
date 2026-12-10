@@ -20,7 +20,8 @@ Pengujian otomatis repo ini memakai tiruan `docker`/`apt-get`/`systemctl`. Pasan
 ## Yang dibutuhkan
 
 - Debian 12+ atau Ubuntu 22.04+, x86_64 atau aarch64, systemd.
-- RAM minimal 2 GB (OpenWA menjalankan Chromium), disk kosong minimal 8 GB, akses internet ke github.com dan Docker.
+- RAM minimal 2 GB (OpenWA menjalankan Chromium), akses internet ke github.com dan Docker.
+- Disk kosong minimal 8 GB untuk instalasi baru (Docker + build image). CT yang sudah menjalankan OpenWA dengan Docker aktif cukup 1 GB.
 - Dijalankan sebagai root (atau dengan `sudo`).
 - Di CT Proxmox: aktifkan **nesting** dan **keyctl** (lihat [Proxmox](#proxmox-docker-di-dalam-ct)).
 
